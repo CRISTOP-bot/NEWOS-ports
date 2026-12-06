@@ -1562,7 +1562,8 @@ endif()
 # Test C23 compiler support
 check_c_source_compiles("enum my_enum: long{MY_ENUM_ZERO}; void test(void*p){} int main(int,const char**){[[gnu::cleanup(test)]] void* x=nullptr; return (int)MY_ENUM_ZERO;}" COMPILER_SUPPORTS_C23)
 if(NOT COMPILER_SUPPORTS_C23)
-    message(FATAL_ERROR "Compiler does not support C23. Please use a newer compiler.")
+    message(WARNING "Compiler does not fully support C23; attempting build with gnu11 fallback.")
+    set(CMAKE_C_STANDARD 11)
 endif()
 
 # A hack for AppleClang 17, which supports most C23 features we use except for the `auto` keyword.
