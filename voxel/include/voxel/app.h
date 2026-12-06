@@ -75,6 +75,7 @@ enum voxel_app_id {
     VOXEL_APP_EDITOR,
     VOXEL_APP_IMAGEVIEW,
     VOXEL_APP_CALC,
+    VOXEL_APP_SYSINFO,
     VOXEL_APP_COUNT
 };
 

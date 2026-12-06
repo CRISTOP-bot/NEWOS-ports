@@ -233,6 +233,7 @@ int voxel_explorer_key(struct voxel_app_context *a, uint32_t k)
     struct explorer_state *s = st(a);
 
     if (s->mode) {
+        if (k == VOXEL_KEY_ESCAPE) { s->mode = 0; s->prompt[0] = 0; s->prompt_len = 0; status_set(s, "CANCELADO"); return 1; }
         if (k == VOXEL_KEY_ENTER) return commit_prompt(a);
         if (k == VOXEL_KEY_BACKSPACE) {
             if (s->prompt_len) s->prompt[--s->prompt_len] = 0;
@@ -244,6 +245,14 @@ int voxel_explorer_key(struct voxel_app_context *a, uint32_t k)
             return 1;
         }
         return 1;                    /* swallow other keys while editing */
+    }
+    if (k == VOXEL_KEY_UP) {
+        if (s->count > 0) { if (s->selected > 0) s->selected--; else s->selected = s->count - 1; return 1; }
+        return 0;
+    }
+    if (k == VOXEL_KEY_DOWN) {
+        if (s->count > 0) { s->selected = (s->selected + 1) % s->count; return 1; }
+        return 0;
     }
     if (k == VOXEL_KEY_ENTER) return voxel_explorer_open_selected(a, s->selected);
     if (k == VOXEL_KEY_BACKSPACE) return voxel_explorer_parent(a);

@@ -17,7 +17,7 @@ static int scale_to_panel = 0;      /* persisted in /fat/VOXEL.CFG as scale=1 */
 #define POPUP_W VIEW_W
 #define POPUP_H VIEW_H
 #define MENU_W 188u
-#define MENU_ITEMS 6u
+#define MENU_ITEMS 7u
 #define MENU_H (MENU_ITEMS * 20u + 8u)
 #define CURSOR_W 16u
 #define CURSOR_H 24u
@@ -120,6 +120,7 @@ static void draw_desktop(void)
     voxel_ui_icon(&desktop,12,66,1,"Editor",0);
     voxel_ui_icon(&desktop,12,118,2,"Settings",0);
     voxel_ui_icon(&desktop,12,170,0,"Calculator",0);
+    voxel_ui_icon(&desktop,12,222,3,"System Info",0);
     voxel_ui_text(&desktop, VIEW_W - 160, VIEW_H - TASKBAR_H - 18, "NEWOS - VOXEL DESKTOP", 0x00D8F0F0u);
     /* Pixel-art desktop bitmap accent: intentionally flat, not a gradient. */
     voxel_ui_taskbar(&desktop,VIEW_W,VIEW_H,menu_open);
@@ -168,6 +169,7 @@ static const enum voxel_app_id menu_apps[MENU_ITEMS] = {
     VOXEL_APP_EDITOR,
     VOXEL_APP_IMAGEVIEW,
     VOXEL_APP_CALC,
+    VOXEL_APP_SYSINFO,
     VOXEL_APP_SETTINGS,
     VOXEL_APP_ABOUT
 };
@@ -176,6 +178,7 @@ static const char *const menu_labels[MENU_ITEMS] = {
     "Editor",
     "Image Viewer",
     "Calculator",
+    "System Info",
     "Settings",
     "About VOXEL"
 };
@@ -318,11 +321,12 @@ static void pointer_click(int32_t x,int32_t y,uint32_t buttons)
         }
         return;
     }
-    if(x<72&&y<218) {
+    if(x<72&&y<270) {
         if(y<62) raise_app(VOXEL_APP_EXPLORER);
         else if(y<114) raise_app(VOXEL_APP_EDITOR);
         else if(y<166) raise_app(VOXEL_APP_SETTINGS);
-        else raise_app(VOXEL_APP_CALC);
+        else if(y<218) raise_app(VOXEL_APP_CALC);
+        else raise_app(VOXEL_APP_SYSINFO);
     }
 }
 
