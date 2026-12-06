@@ -157,11 +157,12 @@ void voxel_settings_draw(struct voxel_app_context *a)
     if (s->saved < 0)
         voxel_ui_text(a->surface, 16, 240, "NO DISK: SESSION ONLY", VOXEL_UI_TEXT);
     else if (s->saved)
-        voxel_ui_text(a->surface, 16, 240, "SAVED TO /FAT/VOXEL.CFG", VOXEL_UI_TEXT);
+        voxel_ui_text(a->surface, 16, 240, "GUARDADO: /FAT/VOXEL.CFG", VOXEL_UI_TEXT);
     else if (s->loaded)
-        voxel_ui_text(a->surface, 16, 240, "LOADED FROM /FAT/VOXEL.CFG", VOXEL_UI_TEXT);
+        voxel_ui_text(a->surface, 16, 240, "CARGADO: /FAT/VOXEL.CFG", VOXEL_UI_TEXT);
     else
-        voxel_ui_text(a->surface, 16, 240, "PRESS OK TO SAVE TO /FAT", VOXEL_UI_TEXT);
+        voxel_ui_text(a->surface, 16, 240, "OK guarda en /FAT/VOXEL.CFG", VOXEL_UI_TEXT);
+    voxel_ui_text(a->surface, 16, 256, "Escala completa aplica al reiniciar.", 0x00808080u);
     if (t) {
         hex_write(hex, t->desktop);
         voxel_ui_text(a->surface, 160, 58, hex, VOXEL_UI_TEXT);
