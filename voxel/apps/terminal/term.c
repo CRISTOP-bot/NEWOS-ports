@@ -37,6 +37,7 @@ void voxel_terminal_draw(struct voxel_app_context*a){struct term_state*s=state(a
     voxel_ui_text(a->surface,16,(int32_t)a->surface->height-130,">",0x00FFFFFFu);
     voxel_ui_text(a->surface,28,(int32_t)a->surface->height-130,s->line,0x00FFFFFFu);
     voxel_ui_text(a->surface,16,(int32_t)a->surface->height-148,"Solo apps con ventana (no comandos).",0x00808080u);
+    voxel_ui_text(a->surface,16,(int32_t)a->surface->height-136,"Tip: usa Run para botones rapidos.",0x00808080u);
     voxel_vk_draw(a->surface,(int32_t)a->surface->height-108);
 }
 int voxel_terminal_key(struct voxel_app_context*a,uint32_t k){struct term_state*s=state(a);

@@ -42,7 +42,8 @@ void voxel_about_draw(struct voxel_app_context *a)
     voxel_ui_text(a->surface, 110, 140, up, VOXEL_UI_TEXT);
     voxel_ui_text(a->surface, 16, 156, "MEMORY:", VOXEL_UI_TEXT);
     voxel_ui_text(a->surface, 80, 156, mem, VOXEL_UI_TEXT);
-    voxel_ui_text(a->surface, 16, 180, "Apps: Explorer Editor Terminal", VOXEL_UI_TEXT);
-    voxel_ui_text(a->surface, 16, 196, "Run Settings Image Viewer Hello", VOXEL_UI_TEXT);
+    voxel_ui_text(a->surface, 16, 176, "Apps: Explorer Editor Notes Calc", VOXEL_UI_TEXT);
+    voxel_ui_text(a->surface, 16, 192, "Clock Sysinfo Hex Image Run TTT", VOXEL_UI_TEXT);
+    voxel_ui_text(a->surface, 16, 212, "Todo corre dentro de VOXEL (ventanas).", 0x00808080u);
     voxel_ui_button(a->surface, (struct voxel_ui_rect){(int32_t)a->surface->width-86, (int32_t)a->surface->height-34, 72, 22}, "OK", 0);
 }

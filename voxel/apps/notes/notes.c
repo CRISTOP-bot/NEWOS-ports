@@ -38,7 +38,8 @@ void voxel_notes_draw(struct voxel_app_context *a)
     voxel_ui_text(a->surface, 194, 34, s->path, VOXEL_UI_TEXT);
     voxel_ui_text(a->surface, (int32_t)a->surface->width-90, 34, s->status, VOXEL_UI_TEXT);
     voxel_ui_bevel(a->surface,(struct voxel_ui_rect){10,54,(int32_t)a->surface->width-20,(int32_t)a->surface->height-160},1);
-    voxel_ui_text(a->surface,16,62,s->text,VOXEL_UI_TEXT);
+    voxel_ui_text(a->surface,16,62,s->text[0]?s->text:"(escribe aqui...)", s->text[0]?VOXEL_UI_TEXT:0x00808080u);
+    voxel_ui_text(a->surface, 14, (int32_t)a->surface->height-118, "SAVE/LOAD: /fat/NOTES.TXT", VOXEL_UI_TEXT);
     voxel_vk_draw(a->surface,(int32_t)a->surface->height-100);
 }
 

@@ -30,9 +30,10 @@ void voxel_ttt_draw(struct voxel_app_context *a)
             voxel_ui_button(a->surface, b, label, 0);
         }
     }
-    if (s->winner == 'D') voxel_ui_text(a->surface, 30, 220, "EMPATE. Click RESET.", VOXEL_UI_TEXT);
-    else if (s->winner) { char msg[24] = "GANA X. Click RESET."; msg[5]=s->winner; voxel_ui_text(a->surface, 30, 220, msg, VOXEL_UI_TEXT); }
-    else { char msg[16] = "Turno: X"; msg[7]=s->turn; voxel_ui_text(a->surface, 30, 220, msg, VOXEL_UI_TEXT); }
+    if (s->winner == 'D') voxel_ui_text(a->surface, 30, 220, "EMPATE. Pulsa RESET.", VOXEL_UI_TEXT);
+    else if (s->winner) { char msg[24] = "GANA X. Pulsa RESET."; msg[5]=s->winner; voxel_ui_text(a->surface, 30, 220, msg, VOXEL_UI_TEXT); }
+    else { char msg[24] = "Turno: X"; msg[7]=s->turn; voxel_ui_text(a->surface, 30, 220, msg, VOXEL_UI_TEXT); }
+    voxel_ui_text(a->surface, 30, 236, "Juego de ventana VOXEL", 0x00808080u);
     voxel_ui_button(a->surface, (struct voxel_ui_rect){(int32_t)a->surface->width-90,(int32_t)a->surface->height-40,76,24}, "RESET", 0);
 }
 

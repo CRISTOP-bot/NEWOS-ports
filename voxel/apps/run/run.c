@@ -21,14 +21,15 @@ void voxel_run_draw(struct voxel_app_context *a)
     int i;
     voxel_surface_clear(a->surface, VOXEL_UI_FACE);
     voxel_ui_window_frame(a->surface, (struct voxel_ui_rect){2,2,(int32_t)a->surface->width-4,(int32_t)a->surface->height-4}, "Run (windowed)", 1);
-    voxel_ui_text(a->surface, 14, 34, "APPS CON VENTANA:", VOXEL_UI_TEXT);
+    voxel_ui_text(a->surface, 14, 34, "APPS CON VENTANA (permitidas):", VOXEL_UI_TEXT);
     for (i = 0; i < 5; i++) {
         voxel_ui_button(a->surface, (struct voxel_ui_rect){14 + i*58, 48, 54, 22}, labels[i], 0);
     }
     voxel_ui_text(a->surface, 14, 78, "RUTA:", VOXEL_UI_TEXT);
     voxel_ui_bevel(a->surface, (struct voxel_ui_rect){54,72,(int32_t)a->surface->width-68,22}, 1);
-    voxel_ui_text(a->surface, 60, 78, s->path, VOXEL_UI_TEXT);
+    voxel_ui_text(a->surface, 60, 78, s->path[0]?s->path:"(elige un boton o escribe)", s->path[0]?VOXEL_UI_TEXT:0x00808080u);
     voxel_ui_text(a->surface, 14, 100, s->msg, VOXEL_UI_TEXT);
+    voxel_ui_text(a->surface, 14, 116, "No se ejecutan comandos de terminal.", 0x00808080u);
     voxel_vk_draw(a->surface, (int32_t)a->surface->height-100);
 }
 int voxel_run_key(struct voxel_app_context *a, uint32_t k)
