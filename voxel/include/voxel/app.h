@@ -78,6 +78,7 @@ enum voxel_app_id {
     VOXEL_APP_SYSINFO,
     VOXEL_APP_CLOCK,
     VOXEL_APP_NOTES,
+    VOXEL_APP_TTT,
     VOXEL_APP_COUNT
 };
 
