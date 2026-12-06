@@ -190,6 +190,7 @@ static void draw_desktop(void)
     voxel_ui_icon(&desktop,12,170,2,"Settings",0);
     voxel_ui_icon(&desktop,12,222,0,"Calculator",0);
     voxel_ui_icon(&desktop,12,274,3,"System Info",0);
+    voxel_ui_icon(&desktop,12,326,0,"Clock",0);
     voxel_ui_text(&desktop, VIEW_W - 160, VIEW_H - TASKBAR_H - 18, "NEWOS - VOXEL DESKTOP", 0x00D8F0F0u);
     /* Pixel-art desktop bitmap accent: intentionally flat, not a gradient. */
     voxel_ui_taskbar(&desktop,VIEW_W,VIEW_H,menu_open);
@@ -407,13 +408,14 @@ static void pointer_click(int32_t x,int32_t y,uint32_t buttons)
         }
         return;
     }
-    if(x<72&&y<322) {
+    if(x<72&&y<374) {
         if(y<62) raise_app(VOXEL_APP_EXPLORER);
         else if(y<114) raise_app(VOXEL_APP_EDITOR);
         else if(y<166) raise_app(VOXEL_APP_NOTES);
         else if(y<218) raise_app(VOXEL_APP_SETTINGS);
         else if(y<270) raise_app(VOXEL_APP_CALC);
-        else raise_app(VOXEL_APP_SYSINFO);
+        else if(y<322) raise_app(VOXEL_APP_SYSINFO);
+        else raise_app(VOXEL_APP_CLOCK);
     }
 }
 
