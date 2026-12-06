@@ -84,17 +84,20 @@ void voxel_calc_draw(struct voxel_app_context *a)
         {"C","0","=","+"}
     };
     int r,c;
+    char opbuf[2] = {0,0};
     voxel_surface_clear(a->surface, VOXEL_UI_FACE);
     voxel_ui_window_frame(a->surface, (struct voxel_ui_rect){2,2,(int32_t)a->surface->width-4,(int32_t)a->surface->height-4}, "Calculator", 1);
-    voxel_ui_bevel(a->surface, (struct voxel_ui_rect){12,34,(int32_t)a->surface->width-24,28}, 1);
-    voxel_ui_text(a->surface, 20, 42, s->error ? "ERROR" : s->display, VOXEL_UI_TEXT);
+    voxel_ui_bevel(a->surface, (struct voxel_ui_rect){12,34,(int32_t)a->surface->width-24,30}, 1);
+    opbuf[0] = s->op ? s->op : ' ';
+    voxel_ui_text(a->surface, 16, 42, opbuf, VOXEL_UI_TEXT);
+    voxel_ui_text(a->surface, 32, 42, s->error ? "ERROR" : s->display, VOXEL_UI_TEXT);
     for (r = 0; r < 4; r++) {
         for (c = 0; c < 4; c++) {
             struct voxel_ui_rect b = { 12 + c*52, 72 + r*34, 46, 28 };
             voxel_ui_button(a->surface, b, rows[r][c], 0);
         }
     }
-    voxel_ui_text(a->surface, 12, (int32_t)a->surface->height-28, "Enteros. C limpia.", VOXEL_UI_TEXT);
+    voxel_ui_text(a->surface, 12, (int32_t)a->surface->height-28, "C limpia  Enter =  teclado OK", VOXEL_UI_TEXT);
 }
 
 int voxel_calc_pointer(struct voxel_app_context *a, int32_t x, int32_t y)

@@ -31,7 +31,7 @@ static void load(struct voxel_app_context *a)
     read_line(a, "/proc/meminfo", s->lines[2], sizeof(s->lines[2]), "meminfo unavailable");
     read_line(a, "/proc/stat", s->lines[3], sizeof(s->lines[3]), "stat unavailable");
     read_line(a, "/proc/cpuinfo", s->lines[4], sizeof(s->lines[4]), "cpuinfo unavailable");
-    read_line(a, "/proc/mounts", s->lines[5], sizeof(s->lines[5]), "mounts unavailable");
+    read_line(a, "/proc/cmdline", s->lines[5], sizeof(s->lines[5]), "cmdline unavailable");
     copy_line(s->lines[6], sizeof(s->lines[6]), "VOXEL desktop - NEWOS x86_64");
     copy_line(s->lines[7], sizeof(s->lines[7]), "Click REFRESH para actualizar");
     s->loaded = 1;
@@ -42,7 +42,7 @@ void voxel_sysinfo_init(struct voxel_app_context *a) { load(a); }
 void voxel_sysinfo_draw(struct voxel_app_context *a)
 {
     struct sysinfo_state *s = st(a);
-    static const char *labels[6] = { "VERSION", "UPTIME", "MEM", "STAT", "CPU", "MOUNTS" };
+    static const char *labels[6] = { "VERSION", "UPTIME", "MEM", "STAT", "CPU", "CMDLINE" };
     int i;
     if (!s->loaded) load(a);
     voxel_surface_clear(a->surface, VOXEL_UI_FACE);

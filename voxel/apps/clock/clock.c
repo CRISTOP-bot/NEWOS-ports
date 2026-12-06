@@ -64,6 +64,7 @@ void voxel_clock_draw(struct voxel_app_context *a)
     voxel_ui_bevel(a->surface, (struct voxel_ui_rect){18,136,(int32_t)a->surface->width-36,28}, 1);
     voxel_ui_text(a->surface, 24, 144, s->mem, VOXEL_UI_TEXT);
     voxel_ui_text(a->surface, 20, 180, "Fuente: /proc/uptime /proc/meminfo", VOXEL_UI_TEXT);
+    voxel_ui_text(a->surface, 20, 196, "Actualiza al dibujar / REFRESH", VOXEL_UI_TEXT);
     voxel_ui_button(a->surface, (struct voxel_ui_rect){(int32_t)a->surface->width-100, (int32_t)a->surface->height-40, 84, 24}, "REFRESH", 0);
 }
 

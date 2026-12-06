@@ -38,8 +38,15 @@ void voxel_hexview_draw(struct voxel_app_context *a)
     uint32_t row, i;
     voxel_surface_clear(a->surface, VOXEL_UI_FACE);
     voxel_ui_window_frame(a->surface, (struct voxel_ui_rect){2,2,(int32_t)a->surface->width-4,(int32_t)a->surface->height-4}, "Hex Viewer", 1);
+    char off[24]; unsigned oi=0; uint32_t v=s->offset; char tmp[12]; unsigned tn=0;
+    off[oi++]='o'; off[oi++]='f'; off[oi++]='f'; off[oi++]=':'; off[oi++]='0'; off[oi++]='x';
+    if(v==0) tmp[tn++]='0';
+    while(v && tn<sizeof(tmp)){ static const char*h="0123456789ABCDEF"; tmp[tn++]=h[v&0xF]; v>>=4; }
+    while(tn>0 && oi+1<sizeof(off)) off[oi++]=tmp[--tn];
+    off[oi]=0;
     voxel_ui_text(a->surface, 14, 34, s->path, VOXEL_UI_TEXT);
-    voxel_ui_text(a->surface, (int32_t)a->surface->width-80, 34, s->status, VOXEL_UI_TEXT);
+    voxel_ui_text(a->surface, (int32_t)a->surface->width-140, 34, off, VOXEL_UI_TEXT);
+    voxel_ui_text(a->surface, (int32_t)a->surface->width-60, 34, s->status, VOXEL_UI_TEXT);
     voxel_ui_button(a->surface,(struct voxel_ui_rect){14,50,50,18},"/bin",0);
     voxel_ui_button(a->surface,(struct voxel_ui_rect){70,50,50,18},"etc",0);
     voxel_ui_button(a->surface,(struct voxel_ui_rect){126,50,50,18},"NEXT",0);

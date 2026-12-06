@@ -195,6 +195,18 @@ void voxel_explorer_draw(struct voxel_app_context *a)
         }
     }
     voxel_ui_text(a->surface, 16, h-116, s->status, VOXEL_UI_TEXT);
+    if (s->count > 0 && s->selected >= 0 && s->selected < s->count && s->selected < 8) {
+        char info[48]; unsigned i=0; uint64_t sz = s->entries[s->selected].size; char tmp[20]; unsigned n=0;
+        const char *nm = s->entries[s->selected].name;
+        while (nm[i] && i < 18) { info[i]=nm[i]; i++; }
+        info[i++]=' '; info[i++]='(';
+        if (sz==0) tmp[n++]='0';
+        while(sz>0 && n<sizeof(tmp)){ tmp[n++]=(char)('0'+(sz%10)); sz/=10; }
+        while(n>0 && i+1<sizeof(info)) info[i++]=tmp[--n];
+        if(i+2<sizeof(info)){ info[i++]='B'; info[i++]=')'; }
+        info[i]=0;
+        voxel_ui_text(a->surface, 16, h-132, info, VOXEL_UI_TEXT);
+    }
     if (s->mode)
         voxel_ui_text_field(a->surface,
             (struct voxel_ui_rect){10,h-112,(int32_t)a->surface->width-20,22},
