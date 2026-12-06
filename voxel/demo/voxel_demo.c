@@ -118,8 +118,6 @@ static void draw_desktop(void)
     voxel_ui_icon(&desktop,12,14,0,"My Computer",0);
     voxel_ui_icon(&desktop,12,66,1,"Documents",0);
     voxel_ui_icon(&desktop,12,118,2,"Settings",0);
-    voxel_ui_icon(&desktop,12,170,2,"DOOM",0);
-    voxel_ui_icon(&desktop,12,222,2,"GEARS",0);
     voxel_ui_text(&desktop, VIEW_W - 160, VIEW_H - TASKBAR_H - 18, "NEWOS - VOXEL DESKTOP", 0x00D8F0F0u);
     /* Pixel-art desktop bitmap accent: intentionally flat, not a gradient. */
     voxel_ui_taskbar(&desktop,VIEW_W,VIEW_H,menu_open);
@@ -302,22 +300,10 @@ static void pointer_click(int32_t x,int32_t y,uint32_t buttons)
         }
         return;
     }
-    if(x<55&&y<270) {
+    if(x<55&&y<166) {
         if(y<62) raise_app(VOXEL_APP_EXPLORER);
         else if(y<114) raise_app(VOXEL_APP_EXPLORER);
-        else if(y<166) raise_app(VOXEL_APP_SETTINGS);
-        else if (y < 218) {
-            (void)voxel_keyboard_release();
-            (void)voxel_console_gui_release();
-            (void)app_host.spawn(app_host.userdata, "/bin/doom");
-            doom_launch_requested = 1;
-        }
-        else {
-            (void)voxel_keyboard_release();
-            (void)voxel_console_gui_release();
-            (void)app_host.spawn(app_host.userdata, "/bin/glxgears");
-            doom_launch_requested = 1;
-        }
+        else raise_app(VOXEL_APP_SETTINGS);
     }
 }
 
