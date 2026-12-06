@@ -56,6 +56,52 @@ static const char present_error[]="VOXEL: framebuffer presentation failed.\n";
 static const char ready[]="VOXEL: classic desktop ready; mouse supports Start, windows, menus and title-bar dragging.\n";
 static const char completed[]="VOXEL: classic desktop demo completed successfully.\n";
 
+int voxel_editor_load(struct voxel_app_context *a, const char *path);
+int voxel_imageview_open(struct voxel_app_context *a, const char *path);
+static void raise_app(int id);
+
+static int ends_with(const char *s, const char *suffix)
+{
+    unsigned n = 0, m = 0, i;
+    while (s[n]) n++;
+    while (suffix[m]) m++;
+    if (m > n) return 0;
+    for (i = 0; i < m; i++) {
+        char a = s[n - m + i];
+        char b = suffix[i];
+        if (a >= 'A' && a <= 'Z') a = (char)(a + ('a' - 'A'));
+        if (b >= 'A' && b <= 'Z') b = (char)(b + ('a' - 'A'));
+        if (a != b) return 0;
+    }
+    return 1;
+}
+
+static int demo_open_image(void *u, const char *path)
+{
+    (void)u;
+    if (!path || !path[0]) return -1;
+    if (voxel_imageview_open(&app_contexts[VOXEL_APP_IMAGEVIEW], path) == 0) {
+        raise_app(VOXEL_APP_IMAGEVIEW);
+        return 0;
+    }
+    return -1;
+}
+
+static void demo_open_path(void *u, const char *path)
+{
+    (void)u;
+    if (!path || !path[0]) return;
+    if (ends_with(path, ".bmp")) {
+        if (demo_open_image(u, path) == 0) return;
+    }
+    if (voxel_editor_load(&app_contexts[VOXEL_APP_EDITOR], path) == 0) {
+        raise_app(VOXEL_APP_EDITOR);
+        return;
+    }
+    /* fallback: try image */
+    (void)demo_open_image(u, path);
+}
+
 static long os_write(const char *text,size_t length)
 {
     long result;
@@ -349,6 +395,8 @@ int main(int argc,char **argv)
     }
     voxel_newos_app_host_init(&app_host);
     app_host.theme=&theme;
+    app_host.open_path = demo_open_path;
+    app_host.open_image = demo_open_image;
     voxel_ui_set_palette(&theme);   /* widgets follow the persisted theme */
     for(int i=0;i<APP_COUNT;++i) {
         const struct voxel_app_descriptor *d=voxel_app_get((enum voxel_app_id)i);

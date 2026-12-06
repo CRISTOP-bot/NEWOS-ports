@@ -11,17 +11,24 @@ static int is_windowed(const char*cmd)
            streq(cmd,"/bin/img") || streq(cmd,"/bin/vid");
 }
 static void setmsg(struct run_state*s,const char*m){unsigned i=0; while(m[i]&&i<sizeof(s->msg)-1){s->msg[i]=m[i];i++;} s->msg[i]=0;}
+static void setpath(struct run_state*s,const char*m){unsigned i=0; while(m[i]&&i<VOXEL_APP_PATH_MAX-1){s->path[i]=m[i];i++;} s->path[i]=0;}
 int voxel_run_launch(struct voxel_app_context *a);
 void voxel_run_init(struct voxel_app_context *a) { state(a)->path[0] = 0; setmsg(state(a),"Solo apps con ventana."); }
 void voxel_run_draw(struct voxel_app_context *a)
 {
     struct run_state *s = state(a);
+    static const char *labels[5] = { "DOOM", "GLXGEARS", "IMG", "VID", "VOXEL" };
+    int i;
     voxel_surface_clear(a->surface, VOXEL_UI_FACE);
-    voxel_ui_window_frame(a->surface, (struct voxel_ui_rect){2,2,(int32_t)a->surface->width-4,(int32_t)a->surface->height-4}, "Run", 1);
-    voxel_ui_text(a->surface, 14, 34, "RUTA DE APP (CON VENTANA):", VOXEL_UI_TEXT);
-    voxel_ui_bevel(a->surface, (struct voxel_ui_rect){14,47,(int32_t)a->surface->width-28,24}, 1);
-    voxel_ui_text(a->surface, 20, 55, s->path, VOXEL_UI_TEXT);
-    voxel_ui_text(a->surface, 14, 76, s->msg, VOXEL_UI_TEXT);
+    voxel_ui_window_frame(a->surface, (struct voxel_ui_rect){2,2,(int32_t)a->surface->width-4,(int32_t)a->surface->height-4}, "Run (windowed)", 1);
+    voxel_ui_text(a->surface, 14, 34, "APPS CON VENTANA:", VOXEL_UI_TEXT);
+    for (i = 0; i < 5; i++) {
+        voxel_ui_button(a->surface, (struct voxel_ui_rect){14 + i*58, 48, 54, 22}, labels[i], 0);
+    }
+    voxel_ui_text(a->surface, 14, 78, "RUTA:", VOXEL_UI_TEXT);
+    voxel_ui_bevel(a->surface, (struct voxel_ui_rect){54,72,(int32_t)a->surface->width-68,22}, 1);
+    voxel_ui_text(a->surface, 60, 78, s->path, VOXEL_UI_TEXT);
+    voxel_ui_text(a->surface, 14, 100, s->msg, VOXEL_UI_TEXT);
     voxel_vk_draw(a->surface, (int32_t)a->surface->height-100);
 }
 int voxel_run_key(struct voxel_app_context *a, uint32_t k)
@@ -45,7 +52,13 @@ int voxel_run_launch(struct voxel_app_context *a)
 }
 int voxel_run_pointer(struct voxel_app_context *a,int32_t x,int32_t y)
 {
-    struct run_state*s=state(a);uint32_t key=0,len=0;
+    struct run_state*s=state(a);uint32_t key=0;unsigned len=0;
+    static const char *paths[5] = { "/bin/doom","/bin/glxgears","/bin/img","/bin/vid","/bin/voxel" };
+    int i;
+    for (i = 0; i < 5; i++) {
+        int bx = 14 + i*58;
+        if (x >= bx && x < bx+54 && y >= 48 && y < 70) { setpath(s, paths[i]); return voxel_run_launch(a); }
+    }
     while(len<VOXEL_APP_PATH_MAX-1&&s->path[len])++len;
     if(y>=(int32_t)a->surface->height-100 && voxel_vk_pointer(a->surface,x,y,(int32_t)a->surface->height-100,s->path,sizeof(s->path),&len,&key)) {
         if(key==13u)return voxel_run_launch(a);
