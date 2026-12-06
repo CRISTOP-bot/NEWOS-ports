@@ -2,18 +2,26 @@
 #include "voxel/classic_ui.h"
 #include "../common/virtual_keyboard.h"
 
-struct run_state { char path[VOXEL_APP_PATH_MAX]; };
+struct run_state { char path[VOXEL_APP_PATH_MAX]; char msg[48]; };
 static struct run_state *state(struct voxel_app_context *a) { return (struct run_state *)a->state; }
+static int streq(const char*a,const char*b){while(*b){if(*a++!=*b++) return 0;} return (*a==0||*a==' ');}
+static int is_windowed(const char*cmd)
+{
+    return streq(cmd,"/bin/doom") || streq(cmd,"/bin/glxgears") || streq(cmd,"/bin/voxel") ||
+           streq(cmd,"/bin/img") || streq(cmd,"/bin/vid");
+}
+static void setmsg(struct run_state*s,const char*m){unsigned i=0; while(m[i]&&i<sizeof(s->msg)-1){s->msg[i]=m[i];i++;} s->msg[i]=0;}
 int voxel_run_launch(struct voxel_app_context *a);
-void voxel_run_init(struct voxel_app_context *a) { state(a)->path[0] = 0; }
+void voxel_run_init(struct voxel_app_context *a) { state(a)->path[0] = 0; setmsg(state(a),"Solo apps con ventana."); }
 void voxel_run_draw(struct voxel_app_context *a)
 {
     struct run_state *s = state(a);
     voxel_surface_clear(a->surface, VOXEL_UI_FACE);
     voxel_ui_window_frame(a->surface, (struct voxel_ui_rect){2,2,(int32_t)a->surface->width-4,(int32_t)a->surface->height-4}, "Run", 1);
-    voxel_ui_text(a->surface, 14, 34, "PROGRAM PATH:", VOXEL_UI_TEXT);
+    voxel_ui_text(a->surface, 14, 34, "RUTA DE APP (CON VENTANA):", VOXEL_UI_TEXT);
     voxel_ui_bevel(a->surface, (struct voxel_ui_rect){14,47,(int32_t)a->surface->width-28,24}, 1);
     voxel_ui_text(a->surface, 20, 55, s->path, VOXEL_UI_TEXT);
+    voxel_ui_text(a->surface, 14, 76, s->msg, VOXEL_UI_TEXT);
     voxel_vk_draw(a->surface, (int32_t)a->surface->height-100);
 }
 int voxel_run_key(struct voxel_app_context *a, uint32_t k)
@@ -28,8 +36,12 @@ int voxel_run_key(struct voxel_app_context *a, uint32_t k)
 int voxel_run_launch(struct voxel_app_context *a)
 {
     struct run_state *s=state(a);
-    if(!a->host||!a->host->spawn||!s->path[0])return -1;
-    return a->host->spawn(a->host->userdata,s->path);
+    if(!s->path[0]){ setmsg(s,"Ruta vacia."); return -1; }
+    if(!is_windowed(s->path)){ setmsg(s,"No permitido: solo apps con ventana."); return -1; }
+    if(!a->host||!a->host->spawn) return -1;
+    if(a->host->spawn(a->host->userdata,s->path)==0){ setmsg(s,"Lanzado."); return 0; }
+    setmsg(s,"No se pudo lanzar.");
+    return -1;
 }
 int voxel_run_pointer(struct voxel_app_context *a,int32_t x,int32_t y)
 {

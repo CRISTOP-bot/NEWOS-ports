@@ -317,7 +317,7 @@ void voxel_ui_taskbar(struct voxel_surface *s,int32_t width,int32_t height,int p
 
 void voxel_ui_start_menu(struct voxel_surface *s,int32_t x,int32_t y,int selected)
 {
-    static const char *const items[]={"Programs","Documents","Settings","About VOXEL"};
+    static const char *const items[]={"About","Explorer","Settings","Run"};
     int i;
     struct voxel_ui_rect r={x,y,186,124};
     if(!valid(s)) return;
