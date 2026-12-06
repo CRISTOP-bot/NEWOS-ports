@@ -145,14 +145,15 @@ void voxel_settings_draw(struct voxel_app_context *a)
     voxel_ui_window_frame(a->surface, (struct voxel_ui_rect){2,2,(int32_t)a->surface->width-4,(int32_t)a->surface->height-4}, "Display Properties", 1);
     voxel_ui_text(a->surface, 16, 38, "DESKTOP COLOR", VOXEL_UI_TEXT);
     voxel_ui_checkbox(a->surface, (struct voxel_ui_rect){16, 54, 130, 16}, "TEAL CLASSIC", t && t->desktop == VOXEL_UI_DESKTOP);
-    voxel_ui_checkbox(a->surface, (struct voxel_ui_rect){16, 74, 130, 16}, "FOREST GREEN", t && t->desktop == 0x00008000u);
-    voxel_ui_text(a->surface, 16, 102, "WINDOW THEME", VOXEL_UI_TEXT);
-    voxel_ui_radio(a->surface, (struct voxel_ui_rect){16, 118, 130, 16}, "GRAY / NAVY", t && t->face == VOXEL_UI_FACE);
-    voxel_ui_radio(a->surface, (struct voxel_ui_rect){16, 138, 130, 16}, "LIGHT GRAY", t && t->face == 0x00a8a8a8u);
+    voxel_ui_checkbox(a->surface, (struct voxel_ui_rect){16, 70, 130, 16}, "FOREST GREEN", t && t->desktop == 0x00008000u);
+    voxel_ui_checkbox(a->surface, (struct voxel_ui_rect){16, 86, 130, 16}, "MIDNIGHT", t && t->desktop == 0x00001830u);
+    voxel_ui_text(a->surface, 16, 110, "WINDOW THEME", VOXEL_UI_TEXT);
+    voxel_ui_radio(a->surface, (struct voxel_ui_rect){16, 126, 130, 16}, "GRAY / NAVY", t && t->face == VOXEL_UI_FACE);
+    voxel_ui_radio(a->surface, (struct voxel_ui_rect){16, 142, 130, 16}, "LIGHT GRAY", t && t->face == 0x00a8a8a8u);
     voxel_ui_radio(a->surface, (struct voxel_ui_rect){16, 158, 130, 16}, "SLATE BLUE", t && t->face == 0x00c0d0e0u);
     voxel_ui_checkbox(a->surface, (struct voxel_ui_rect){16, 178, 180, 16}, "FULLSCREEN (RESTART)", s->scale);
-    voxel_ui_text(a->surface, 16, 202, "SYSTEM LOAD", VOXEL_UI_TEXT);
-    voxel_ui_progress(a->surface, (struct voxel_ui_rect){16, 218, (int32_t)a->surface->width-32, 14}, 35, 100);
+    voxel_ui_text(a->surface, 16, 202, "PREVIEW", VOXEL_UI_TEXT);
+    voxel_ui_progress(a->surface, (struct voxel_ui_rect){16, 218, (int32_t)a->surface->width-32, 14}, 65, 100);
     if (s->saved < 0)
         voxel_ui_text(a->surface, 16, 240, "NO DISK: SESSION ONLY", VOXEL_UI_TEXT);
     else if (s->saved)
@@ -165,9 +166,7 @@ void voxel_settings_draw(struct voxel_app_context *a)
         hex_write(hex, t->desktop);
         voxel_ui_text(a->surface, 160, 58, hex, VOXEL_UI_TEXT);
         hex_write(hex, t->face);
-        voxel_ui_text(a->surface, 160, 110, hex, VOXEL_UI_TEXT);
-        hex_write(hex, t->title);
-        voxel_ui_text(a->surface, 160, 160, hex, VOXEL_UI_TEXT);
+        voxel_ui_text(a->surface, 160, 126, hex, VOXEL_UI_TEXT);
     }
     voxel_ui_button(a->surface, (struct voxel_ui_rect){(int32_t)a->surface->width-86, (int32_t)a->surface->height-34, 72, 22}, "OK", s->saved < 0);
 }
@@ -184,9 +183,10 @@ int voxel_settings_pointer(struct voxel_app_context *a, int32_t x, int32_t y)
         return 1;
     }
     if (y >= 54 && y < 70) { t->desktop = VOXEL_UI_DESKTOP; s->saved = 0; return 1; }
-    if (y >= 74 && y < 90) { t->desktop = 0x00008000u; s->saved = 0; return 1; }
-    if (y >= 118 && y < 134) { t->face = VOXEL_UI_FACE; t->title = VOXEL_UI_NAVY; s->saved = 0; return 1; }
-    if (y >= 138 && y < 154) { t->face = 0x00a8a8a8u; t->title = 0x00008080u; s->saved = 0; return 1; }
+    if (y >= 70 && y < 86) { t->desktop = 0x00008000u; s->saved = 0; return 1; }
+    if (y >= 86 && y < 102) { t->desktop = 0x00001830u; s->saved = 0; return 1; }
+    if (y >= 126 && y < 142) { t->face = VOXEL_UI_FACE; t->title = VOXEL_UI_NAVY; s->saved = 0; return 1; }
+    if (y >= 142 && y < 158) { t->face = 0x00a8a8a8u; t->title = 0x00008080u; s->saved = 0; return 1; }
     if (y >= 158 && y < 174) { t->face = 0x00c0d0e0u; t->title = 0x00003070u; s->saved = 0; return 1; }
     if (y >= 178 && y < 194 && x >= 16 && x < 196) {
         s->scale = !s->scale; s->saved = 0; return 1;

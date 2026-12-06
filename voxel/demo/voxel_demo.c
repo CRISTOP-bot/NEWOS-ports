@@ -83,16 +83,32 @@ static uint32_t parse_frame_limit(int argc,char **argv)
 }
 
 
+static uint32_t shade(uint32_t c, int delta)
+{
+    int r = (int)((c >> 16) & 0xff) + delta;
+    int g = (int)((c >> 8) & 0xff) + delta;
+    int b = (int)(c & 0xff) + delta;
+    if (r < 0) r = 0;
+    if (r > 255) r = 255;
+    if (g < 0) g = 0;
+    if (g > 255) g = 255;
+    if (b < 0) b = 0;
+    if (b > 255) b = 255;
+    return 0xff000000u | ((uint32_t)r << 16) | ((uint32_t)g << 8) | (uint32_t)b;
+}
+
 static void draw_wallpaper(struct voxel_surface *s)
 {
     uint32_t y, x;
     uint32_t base = theme.desktop ? theme.desktop : VOXEL_UI_DESKTOP;
+    uint32_t alt = shade(base, -10);
     if (!s || !s->pixels) return;
-    /* Windows 95 default desktop: a solid teal field. Settings can change
-     * the color; it is applied flat, without gradients or dithering. */
-    for (y = 0; y < s->height; ++y)
-        for (x = 0; x < s->width; ++x)
-            s->pixels[(size_t)y * s->stride_pixels + x] = base;
+    for (y = 0; y < s->height; ++y) {
+        for (x = 0; x < s->width; ++x) {
+            uint32_t c = (((x ^ y) & 1u) == 0u) ? base : alt;
+            s->pixels[(size_t)y * s->stride_pixels + x] = c;
+        }
+    }
 }
 
 static void draw_desktop(void)
@@ -104,6 +120,7 @@ static void draw_desktop(void)
     voxel_ui_icon(&desktop,12,118,2,"Settings",0);
     voxel_ui_icon(&desktop,12,170,2,"DOOM",0);
     voxel_ui_icon(&desktop,12,222,2,"GEARS",0);
+    voxel_ui_text(&desktop, VIEW_W - 160, VIEW_H - TASKBAR_H - 18, "NEWOS - VOXEL DESKTOP", 0x00D8F0F0u);
     /* Pixel-art desktop bitmap accent: intentionally flat, not a gradient. */
     voxel_ui_taskbar(&desktop,VIEW_W,VIEW_H,menu_open);
 }

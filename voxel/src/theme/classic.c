@@ -309,10 +309,10 @@ void voxel_ui_taskbar(struct voxel_surface *s,int32_t width,int32_t height,int p
         voxel_ui_text(s,start.x+16,ty,"Start",VOXEL_UI_TEXT);
         voxel_ui_text(s,start.x+17,ty,"Start",VOXEL_UI_TEXT); /* faux bold */
     }
-    /* System tray with clock */
+    /* System tray */
     tray=(struct voxel_ui_rect){width-90,height-TASKBAR_HEIGHT+4,85,TASKBAR_HEIGHT-8};
     voxel_ui_bevel(s,tray,1);
-    voxel_ui_text(s,tray.x+8,tray.y+6,"12:00 PM",VOXEL_UI_TEXT);
+    voxel_ui_text(s,tray.x+10,tray.y+6,"NEWOS 0.3",VOXEL_UI_TEXT);
 }
 
 void voxel_ui_start_menu(struct voxel_surface *s,int32_t x,int32_t y,int selected)
@@ -325,7 +325,7 @@ void voxel_ui_start_menu(struct voxel_surface *s,int32_t x,int32_t y,int selecte
     voxel_ui_bevel(s,r,0);
     /* Classic vertical banner on the left */
     rect(s,x+2,y+2,24,r.height-4,ui_title());
-    text_rotated(s,x+6,y+r.height-10,"NEWOS 95",VOXEL_UI_WHITE);
+    text_rotated(s,x+6,y+r.height-10,"NEWOS",VOXEL_UI_WHITE);
     /* Separator after the banner */
     rect(s,x+27,y+2,1,r.height-4,VOXEL_UI_MID);
     for(i=0;i<4;++i) {
