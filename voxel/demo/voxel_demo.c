@@ -158,6 +158,28 @@ static void draw_wallpaper(struct voxel_surface *s)
     }
 }
 
+static char uptime_text[16] = "UP --";
+
+static void update_uptime(void)
+{
+    char buf[48];
+    uint32_t n = 0;
+    unsigned i = 0, j = 0;
+    /* /proc/uptime: "SECONDS ..." */
+    if (!app_host.read_file) return;
+    if (app_host.read_file(app_host.userdata, "/proc/uptime", buf, sizeof(buf)-1, &n) != 0) return;
+    buf[n] = 0;
+    while (buf[i] && buf[i] != '.' && buf[i] != ' ' && i < 10) i++;
+    /* format as UP <secs>s */
+    uptime_text[j++] = 'U'; uptime_text[j++] = 'P'; uptime_text[j++] = ' ';
+    {
+        unsigned k = 0;
+        for (k = 0; k < i && j < sizeof(uptime_text)-2; k++) uptime_text[j++] = buf[k];
+    }
+    uptime_text[j++] = 's';
+    uptime_text[j] = 0;
+}
+
 static void draw_desktop(void)
 {
     (void)voxel_surface_init(&desktop,VIEW_W,VIEW_H,VIEW_W,VOXEL_XRGB8888,desktop_pixels,VIEW_W*VIEW_H);
@@ -170,6 +192,13 @@ static void draw_desktop(void)
     voxel_ui_text(&desktop, VIEW_W - 160, VIEW_H - TASKBAR_H - 18, "NEWOS - VOXEL DESKTOP", 0x00D8F0F0u);
     /* Pixel-art desktop bitmap accent: intentionally flat, not a gradient. */
     voxel_ui_taskbar(&desktop,VIEW_W,VIEW_H,menu_open);
+    /* tray overlay: uptime */
+    voxel_ui_text(&desktop, (int32_t)VIEW_W - 82, (int32_t)VIEW_H - TASKBAR_H + 10, uptime_text, VOXEL_UI_TEXT);
+    /* active app name hint */
+    if (active_app >= 0 && active_app < APP_COUNT) {
+        const struct voxel_app_descriptor *d = voxel_app_get((enum voxel_app_id)active_app);
+        if (d && d->title) voxel_ui_text(&desktop, 82, (int32_t)VIEW_H - TASKBAR_H + 10, d->title, VOXEL_UI_TEXT);
+    }
 }
 
 
@@ -398,6 +427,7 @@ int main(int argc,char **argv)
     app_host.open_path = demo_open_path;
     app_host.open_image = demo_open_image;
     voxel_ui_set_palette(&theme);   /* widgets follow the persisted theme */
+    update_uptime();
     for(int i=0;i<APP_COUNT;++i) {
         const struct voxel_app_descriptor *d=voxel_app_get((enum voxel_app_id)i);
         uint32_t w=(i==VOXEL_APP_EXPLORER?380u:320u),h=(i==VOXEL_APP_EXPLORER?300u:240u);
@@ -506,6 +536,7 @@ int main(int argc,char **argv)
             }
             previous_buttons=pointer.buttons;
         }
+        if((frame % 60u) == 0u) { update_uptime(); full_redraw = 1; changed = 1; }
         draw_desktop();draw_task_buttons();draw_popup();draw_pointer();
         for(int i=0;i<APP_COUNT;++i) paint_app(i);
         for(int i=0;i<APP_COUNT;++i) {
