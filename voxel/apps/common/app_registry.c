@@ -42,6 +42,9 @@ int voxel_notes_key(struct voxel_app_context *, uint32_t);
 void voxel_ttt_init(struct voxel_app_context *);
 void voxel_ttt_draw(struct voxel_app_context *);
 int voxel_ttt_pointer(struct voxel_app_context *, int32_t, int32_t);
+void voxel_hexview_init(struct voxel_app_context *);
+void voxel_hexview_draw(struct voxel_app_context *);
+int voxel_hexview_pointer(struct voxel_app_context *, int32_t, int32_t);
 
 static const struct voxel_app_descriptor apps[VOXEL_APP_COUNT] = {
     [VOXEL_APP_ABOUT] = {"about", "About VOXEL", 0, voxel_about_draw, 0, 0},
@@ -56,7 +59,8 @@ static const struct voxel_app_descriptor apps[VOXEL_APP_COUNT] = {
     [VOXEL_APP_SYSINFO] = {"sysinfo", "System Info", voxel_sysinfo_init, voxel_sysinfo_draw, voxel_sysinfo_pointer, 0},
     [VOXEL_APP_CLOCK] = {"clock", "Clock", voxel_clock_init, voxel_clock_draw, voxel_clock_pointer, 0},
     [VOXEL_APP_NOTES] = {"notes", "Notes", voxel_notes_init, voxel_notes_draw, voxel_notes_pointer, voxel_notes_key},
-    [VOXEL_APP_TTT] = {"tictactoe", "Tic-Tac-Toe", voxel_ttt_init, voxel_ttt_draw, voxel_ttt_pointer, 0}
+    [VOXEL_APP_TTT] = {"tictactoe", "Tic-Tac-Toe", voxel_ttt_init, voxel_ttt_draw, voxel_ttt_pointer, 0},
+    [VOXEL_APP_HEXVIEW] = {"hexview", "Hex Viewer", voxel_hexview_init, voxel_hexview_draw, voxel_hexview_pointer, 0}
 };
 
 const struct voxel_app_descriptor *voxel_app_get(enum voxel_app_id id)
