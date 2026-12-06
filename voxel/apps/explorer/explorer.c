@@ -44,7 +44,7 @@ void voxel_explorer_init(struct voxel_app_context *a)
     s->path[0] = '/'; s->path[1] = 0;
     s->prompt[0] = 0; s->prompt_len = 0;
     s->mode = 0;
-    status_set(s, "N: NEW DIR   P: TYPE PATH   DEL: DELETE");
+    status_set(s, "N:NEW  P:PATH  DEL:DEL  R:REFRESH");
     refresh(a);
 }
 
@@ -271,5 +271,6 @@ int voxel_explorer_key(struct voxel_app_context *a, uint32_t k)
     if (k == VOXEL_KEY_DELETE) return delete_selected(a);
     if (k == 'n' || k == 'N') return start_mode(s, 1, "");
     if (k == 'p' || k == 'P') return start_mode(s, 2, s->path);
+    if (k == 'r' || k == 'R') { refresh(a); status_set(s, "REFRESH"); return 1; }
     return 0;
 }
