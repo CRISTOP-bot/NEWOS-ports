@@ -20,7 +20,15 @@ static void load(struct voxel_app_context *a)
     if (!a->host || !a->host->read_file) { setst(s, "NO HOST"); return; }
     if (!s->path[0]) setpath(s, "/bin/hello");
     if (a->host->read_file(a->host->userdata, s->path, s->buf, sizeof(s->buf), &s->n) != 0) { setst(s, "ERROR READ"); s->n=0; return; }
-    setst(s, "OK");
+    {
+        char msg[24]; unsigned i=0; uint32_t v=s->n; char tmp[12]; unsigned tn=0;
+        msg[i++]='O'; msg[i++]='K'; msg[i++]=' ';
+        if(v==0) tmp[tn++]='0';
+        while(v && tn<sizeof(tmp)){ tmp[tn++]=(char)('0'+(v%10)); v/=10; }
+        while(tn>0 && i+1<sizeof(msg)) msg[i++]=tmp[--tn];
+        msg[i++]='B'; msg[i]=0;
+        setst(s,msg);
+    }
 }
 
 void voxel_hexview_init(struct voxel_app_context *a)
