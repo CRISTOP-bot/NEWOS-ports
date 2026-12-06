@@ -25,6 +25,6 @@ jobs:
 
       # There is no root Makefile, test suite, or test target in NEWOS-ports.
       # The glxgears port requires a complete NEWOS checkout and its built
-      # toolchain/newos-gcc; Nova documents that its BoredOS SDK/ABI is not
+      # toolchain/newos-gcc; Nova documents that its original SDK/ABI is not
       # supplied by NEWOS and it is not presently buildable or runnable here.
       # Do not report a skipped or simulated build as a passing build/test.
