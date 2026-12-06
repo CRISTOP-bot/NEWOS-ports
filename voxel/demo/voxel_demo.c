@@ -17,7 +17,7 @@ static int scale_to_panel = 0;      /* persisted in /fat/VOXEL.CFG as scale=1 */
 #define POPUP_W VIEW_W
 #define POPUP_H VIEW_H
 #define MENU_W 188u
-#define MENU_ITEMS 7u
+#define MENU_ITEMS 8u
 #define MENU_H (MENU_ITEMS * 20u + 8u)
 #define CURSOR_W 16u
 #define CURSOR_H 24u
@@ -171,6 +171,7 @@ static const enum voxel_app_id menu_apps[MENU_ITEMS] = {
     VOXEL_APP_CALC,
     VOXEL_APP_SYSINFO,
     VOXEL_APP_SETTINGS,
+    VOXEL_APP_RUN,
     VOXEL_APP_ABOUT
 };
 static const char *const menu_labels[MENU_ITEMS] = {
@@ -180,6 +181,7 @@ static const char *const menu_labels[MENU_ITEMS] = {
     "Calculator",
     "System Info",
     "Settings",
+    "Run (windowed)",
     "About VOXEL"
 };
 
