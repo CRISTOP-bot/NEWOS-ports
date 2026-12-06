@@ -25,6 +25,10 @@ int voxel_editor_pointer(struct voxel_app_context *, int32_t, int32_t);
 void voxel_imageview_init(struct voxel_app_context *);
 void voxel_imageview_draw(struct voxel_app_context *);
 int voxel_imageview_pointer(struct voxel_app_context *, int32_t, int32_t);
+void voxel_calc_init(struct voxel_app_context *);
+void voxel_calc_draw(struct voxel_app_context *);
+int voxel_calc_pointer(struct voxel_app_context *, int32_t, int32_t);
+int voxel_calc_key(struct voxel_app_context *, uint32_t);
 
 static const struct voxel_app_descriptor apps[VOXEL_APP_COUNT] = {
     [VOXEL_APP_ABOUT] = {"about", "About VOXEL", 0, voxel_about_draw, 0, 0},
@@ -34,7 +38,8 @@ static const struct voxel_app_descriptor apps[VOXEL_APP_COUNT] = {
     [VOXEL_APP_TERMINAL] = {"terminal", "Lanzar app", voxel_terminal_init, voxel_terminal_draw, voxel_terminal_pointer, voxel_terminal_key},
     [VOXEL_APP_HELLOWORLD] = {"helloworld", "Hello, World!", 0, voxel_helloworld_draw, 0, 0},
     [VOXEL_APP_EDITOR] = {"editor", "Text Editor", voxel_editor_init, voxel_editor_draw, voxel_editor_pointer, voxel_editor_key},
-    [VOXEL_APP_IMAGEVIEW] = {"imageview", "Image Viewer", voxel_imageview_init, voxel_imageview_draw, voxel_imageview_pointer, 0}
+    [VOXEL_APP_IMAGEVIEW] = {"imageview", "Image Viewer", voxel_imageview_init, voxel_imageview_draw, voxel_imageview_pointer, 0},
+    [VOXEL_APP_CALC] = {"calc", "Calculator", voxel_calc_init, voxel_calc_draw, voxel_calc_pointer, voxel_calc_key}
 };
 
 const struct voxel_app_descriptor *voxel_app_get(enum voxel_app_id id)

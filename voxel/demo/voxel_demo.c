@@ -17,7 +17,8 @@ static int scale_to_panel = 0;      /* persisted in /fat/VOXEL.CFG as scale=1 */
 #define POPUP_W VIEW_W
 #define POPUP_H VIEW_H
 #define MENU_W 188u
-#define MENU_H (APP_COUNT * 20u + 8u)
+#define MENU_ITEMS 6u
+#define MENU_H (MENU_ITEMS * 20u + 8u)
 #define CURSOR_W 16u
 #define CURSOR_H 24u
 
@@ -115,9 +116,10 @@ static void draw_desktop(void)
 {
     (void)voxel_surface_init(&desktop,VIEW_W,VIEW_H,VIEW_W,VOXEL_XRGB8888,desktop_pixels,VIEW_W*VIEW_H);
     draw_wallpaper(&desktop);
-    voxel_ui_icon(&desktop,12,14,0,"My Computer",0);
-    voxel_ui_icon(&desktop,12,66,1,"Documents",0);
+    voxel_ui_icon(&desktop,12,14,0,"Explorer",0);
+    voxel_ui_icon(&desktop,12,66,1,"Editor",0);
     voxel_ui_icon(&desktop,12,118,2,"Settings",0);
+    voxel_ui_icon(&desktop,12,170,0,"Calculator",0);
     voxel_ui_text(&desktop, VIEW_W - 160, VIEW_H - TASKBAR_H - 18, "NEWOS - VOXEL DESKTOP", 0x00D8F0F0u);
     /* Pixel-art desktop bitmap accent: intentionally flat, not a gradient. */
     voxel_ui_taskbar(&desktop,VIEW_W,VIEW_H,menu_open);
@@ -161,12 +163,28 @@ static void set_visible(struct app_window *a,int visible)
     if(i!=UINT32_MAX) voxel_compositor_set_visible(&compositor,i,visible);
 }
 
+static const enum voxel_app_id menu_apps[MENU_ITEMS] = {
+    VOXEL_APP_EXPLORER,
+    VOXEL_APP_EDITOR,
+    VOXEL_APP_IMAGEVIEW,
+    VOXEL_APP_CALC,
+    VOXEL_APP_SETTINGS,
+    VOXEL_APP_ABOUT
+};
+static const char *const menu_labels[MENU_ITEMS] = {
+    "Explorer",
+    "Editor",
+    "Image Viewer",
+    "Calculator",
+    "Settings",
+    "About VOXEL"
+};
+
 static void draw_popup(void)
 {
     voxel_surface_clear(&menu_surface,0);
     if(menu_open) {
-        static const char *const items[APP_COUNT]={"About VOXEL","File Explorer","Settings","Run","Console","Hello World","Text Editor","Image Viewer"};
-        voxel_ui_menu(&menu_surface,(struct voxel_ui_rect){0,(int32_t)VIEW_H-TASKBAR_H-(int32_t)MENU_H+1,188,(int32_t)MENU_H},items,APP_COUNT,-1);
+        voxel_ui_menu(&menu_surface,(struct voxel_ui_rect){0,(int32_t)VIEW_H-TASKBAR_H-(int32_t)MENU_H+1,188,(int32_t)MENU_H},menu_labels,(int)MENU_ITEMS,-1);
     }
 }
 
@@ -263,7 +281,7 @@ static void pointer_click(int32_t x,int32_t y,uint32_t buttons)
         if(point_in(x,y,0,menu_y,(int32_t)MENU_W,(int32_t)MENU_H)) {
             int item=(y-menu_y-4)/20;
             menu_open=0;
-            if(item>=0&&item<APP_COUNT) raise_app(item);
+            if(item>=0 && item<(int)MENU_ITEMS) raise_app(menu_apps[item]);
             return;
         }
         menu_open=0;
@@ -300,10 +318,11 @@ static void pointer_click(int32_t x,int32_t y,uint32_t buttons)
         }
         return;
     }
-    if(x<55&&y<166) {
+    if(x<72&&y<218) {
         if(y<62) raise_app(VOXEL_APP_EXPLORER);
-        else if(y<114) raise_app(VOXEL_APP_EXPLORER);
-        else raise_app(VOXEL_APP_SETTINGS);
+        else if(y<114) raise_app(VOXEL_APP_EDITOR);
+        else if(y<166) raise_app(VOXEL_APP_SETTINGS);
+        else raise_app(VOXEL_APP_CALC);
     }
 }
 
