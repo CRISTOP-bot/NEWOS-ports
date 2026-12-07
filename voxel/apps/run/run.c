@@ -62,7 +62,7 @@ int voxel_run_pointer(struct voxel_app_context *a,int32_t x,int32_t y)
     }
     while(len<VOXEL_APP_PATH_MAX-1&&s->path[len])++len;
     if(y>=(int32_t)a->surface->height-100 && voxel_vk_pointer(a->surface,x,y,(int32_t)a->surface->height-100,s->path,sizeof(s->path),&len,&key)) {
-        if(key==13u)return voxel_run_launch(a);
+        if(key==13u||key==VOXEL_KEY_ENTER)return voxel_run_launch(a);
         return 1;
     }
     return 0;

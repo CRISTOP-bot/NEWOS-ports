@@ -581,9 +581,9 @@ int main(int argc,char **argv)
                     consumed=voxel_app_key(&app_contexts[active_app],
                                            (enum voxel_app_id)active_app,key);
                 if(consumed) { full_redraw=1;changed=1; }
-                /* An app that consumes 'q' is typing; only unconsumed
-                 * q/Escape leave the desktop. */
-                else if(key==VOXEL_KEY_ESCAPE||key=='q') frame_limit=frame?frame:1;
+                /* Only an unconsumed Escape leaves the desktop. Plain 'q'
+                 * must not quit the session from apps/file manager. */
+                else if(key==VOXEL_KEY_ESCAPE) frame_limit=frame?frame:1;
             }
         }
         if(doom_launch_requested) { full_redraw=1;changed=1; }

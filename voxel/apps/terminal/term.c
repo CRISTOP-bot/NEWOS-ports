@@ -47,6 +47,6 @@ int voxel_terminal_key(struct voxel_app_context*a,uint32_t k){struct term_state*
     return 0;
 }
 int voxel_terminal_pointer(struct voxel_app_context*a,int32_t x,int32_t y){struct term_state*s=state(a);uint32_t key=0;unsigned len=s->length;
-    if(y>=(int32_t)a->surface->height-108&&voxel_vk_pointer(a->surface,x,y,(int32_t)a->surface->height-108,s->line,sizeof(s->line),&len,&key)){s->length=len;if(key==13)execute(a);return 1;}
+    if(y>=(int32_t)a->surface->height-108&&voxel_vk_pointer(a->surface,x,y,(int32_t)a->surface->height-108,s->line,sizeof(s->line),&len,&key)){s->length=len;if(key==13u||key==VOXEL_KEY_ENTER)execute(a);return 1;}
     return 0;
 }

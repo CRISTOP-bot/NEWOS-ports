@@ -224,7 +224,7 @@ int voxel_explorer_pointer(struct voxel_app_context *a, int32_t x, int32_t y)
     if (y >= h-90 && s->mode &&
         voxel_vk_pointer(a->surface, x, y, h-90, s->prompt,
                          sizeof(s->prompt), &s->prompt_len, &key)) {
-        if (key == 13u) return commit_prompt(a);   /* virtual OK key */
+        if (key == 13u || key == VOXEL_KEY_ENTER) return commit_prompt(a);   /* virtual OK key */
         return 1;
     }
     if (y >= 30 && y < 48) {
