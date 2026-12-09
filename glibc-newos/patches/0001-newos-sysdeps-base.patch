@@ -1,0 +1,37 @@
+--- a/scripts/config.sub
++++ b/scripts/config.sub
+@@ -1754,7 +1754,7 @@
+ 	     | onefs* | tirtos* | phoenix* | fuchsia* | redox* | bme* \
+ 	     | midnightbsd* | amdhsa* | unleashed* | emscripten* | wasi* \
+ 	     | nsk* | powerunix* | genode* | zvmoe* | qnx* | emx* | zephyr* \
+-	     | fiwix* )
++	     | fiwix* | newos* )
+ 		;;
+ 	# This one is extra strict with allowed versions
+ 	sco3.2v2 | sco3.2v[4-9]* | sco5v6*)
+--- a/abi-tags
++++ b/abi-tags
+@@ -30,3 +30,6 @@
+ 
+ # There is no catch-all default here because every supported OS that uses
+ # ELF must have its own unique ABI tag.
++
++# NEWOS: static ET_EXEC ABI, version from VERSION at image build time.
++.*-.*-newos.*		100	0.3.0	# NEWOS 0.3.0-gui baseline
+--- /dev/null
++++ b/sysdeps/newos/Implies
+@@ -0,0 +1,5 @@
++# NEWOS uses the Linux x86-64 syscall numbers and psABI.
++# Reuse the Linux sysdep layer and its x86_64/NPTL TLS implementation;
++# NEWOS-specific overrides live in this directory.
++unix/sysv/linux
++unix/sysv/linux/x86_64
+--- /dev/null
++++ b/sysdeps/newos/preconfigure
+@@ -0,0 +1,6 @@
++# NEWOS is a supported target of this fork.  Its syscall ABI is the Linux
++# x86-64 ABI subset, so use the Linux machine-dependent sysdep chain as the
++# base OS layer (this is what makes unix/sysv/linux/x86_64 win over the
++# generic unix/sysv/linux headers, exactly as on a native Linux build).
++libc_config_ok=yes
++base_os=unix/sysv/linux
