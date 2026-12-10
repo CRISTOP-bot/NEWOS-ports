@@ -2,21 +2,26 @@
 #ifndef Q2_COMPAT_H
 #define Q2_COMPAT_H
 
+/* Include the libc declarations first so the qsort macro below cannot
+ * rewrite stdlib.h's prototype into a conflicting q2_qsort declaration. */
+#include <stddef.h>
+#include <stdlib.h>
+
 /* Quake 2 calls putenv() for cvar exports; NEWOS libc has no environment.
  * Accept and ignore (the values are only used by the game DLL renderer). */
 static inline int q2_putenv(char *s) { (void)s; return 0; }
 #define putenv q2_putenv
 
 /* qsort: simple in-place selection sort (Quake uses it for small lists). */
-static inline void q2_qsort(void *base, unsigned n, unsigned sz,
+static inline void q2_qsort(void *base, size_t n, size_t sz,
                             int (*cmp)(const void*, const void*))
 {
-    unsigned i, j;
+    size_t i, j;
     char *b = (char*)base;
     for (i = 0; i < n; i++)
         for (j = i + 1; j < n; j++)
             if (cmp(b + i*sz, b + j*sz) > 0) {
-                unsigned k;
+                size_t k;
                 for (k = 0; k < sz; k++) {
                     char t = b[i*sz+k];
                     b[i*sz+k] = b[j*sz+k];
@@ -28,7 +33,6 @@ static inline void q2_qsort(void *base, unsigned n, unsigned sz,
 
 /* sscanf: Quake parses a few "%d %d" and "%f" records. Newlib-free libc has
  * no sscanf; provide the handful of formats actually used in the engine. */
-#include <stdlib.h>
 static inline int q2_sscanf(const char *s, const char *fmt, ...)
 {
     /* Conservative: return 0 (no conversions) so callers fall back safely. */
