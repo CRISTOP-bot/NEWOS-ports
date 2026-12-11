@@ -21,6 +21,12 @@ static int scale_to_panel = 0;      /* persisted in /fat/VOXEL.CFG as scale=1 */
 #define MENU_H (MENU_ITEMS * 20u + 8u)
 #define CURSOR_W 16u
 #define CURSOR_H 24u
+/* Nominal demo frame rate: the main loop sleeps 16 ms per frame (~60 FPS).
+ * The Clock app is drawn once per demo frame, so its draw count tracks the
+ * demo frame counter; it divides that count by this nominal rate as its
+ * fallback elapsed-time source (apps/clock/clock.c CLOCK_NOMINAL_FPS must
+ * match). */
+#define DEMO_NOMINAL_FPS 60u
 
 struct app_window {
     struct voxel_surface surface;
@@ -548,7 +554,7 @@ int main(int argc,char **argv)
             }
             previous_buttons=pointer.buttons;
         }
-        if((frame % 60u) == 0u) { update_uptime(); full_redraw = 1; changed = 1; }
+        if((frame % DEMO_NOMINAL_FPS) == 0u) { update_uptime(); full_redraw = 1; changed = 1; }
         draw_desktop();draw_task_buttons();draw_popup();draw_pointer();
         for(int i=0;i<APP_COUNT;++i) paint_app(i);
         for(int i=0;i<APP_COUNT;++i) {
